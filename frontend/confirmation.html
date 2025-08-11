@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Adoption Confirmation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; text-align: center; }
+        div { background: white; display: inline-block; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0,1); }
+    </style>
+</head>
+<body>
+    <h2>Adoption Confirmation</h2>
+    <div id="confirmation-details"></div>
+
+    <script>
+        const pets = [
+            { id: 1, name: "Bella", type: "Dog", age: 3, breed: "Golden Retriever", image: "https://place-puppy.com/200x200", fact: "Loves playing fetch." },
+            { id: 2, name: "Milo", type: "Cat", age: 2, breed: "Siamese", image: "https://placekitten.com/200/200", fact: "Enjoys sunbathing." }
+        ];
+
+        function displayConfirmation() {
+            const petId = localStorage.getItem("selectedPetId");
+            const pet = pets.find(p => p.id == petId);
+            const adopter = JSON.parse(localStorage.getItem("adopterDetails"));
+
+            document.getElementById("confirmation-details").innerHTML = `
+                <p><strong>Pet Name:</strong> ${pet.name}</p>
+                <p><strong>Applicant Name:</strong> ${adopter.name}</p>
+                <p><strong>Adoption Request Number:</strong> ${adopter.requestNumber}</p>
+                <p><strong>Random Pet Fact:</strong> Dogs can learn over 100 words!</p>
+            `;
+        }
+        displayConfirmation();
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Adoption Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+        h2 { text-align: center; }
+        form { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, textarea, button {
+            width: 100%; padding: 10px; margin: 10px 0;
+            border: 1px solid #ccc; border-radius: 5px;
+        }
+        button { background: #4CAF50; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Adoption Request Form</h2>
+    <form id="adoption-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="reason" placeholder="Reason for adoption" required></textarea>
+        <button type="submit">Submit Adoption Request</button>
+    </form>
+
+    <script>
+        function handleAdoptionForm() {
+          document.getElementById("adoption-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+                const adopter = {
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    reason: document.getElementById("reason").value,
+                    requestNumber: Math.floor(Math.random() * 10000)
+                };
+                localStorage.setItem("adopterDetails", JSON.stringify(adopter));
+                window.location.href = "confirmation.html";
+            });
+        }
+      handleAdoptionForm();
+    </script>
+</body>
+</html>
